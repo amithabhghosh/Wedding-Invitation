@@ -1,0 +1,585 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&display=swap'); */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101010;
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 0px 0;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 30%),
+    #111;
+}
+
+.heroSection,
+.ceremonySection,
+.timelineSection,
+.dressSection,
+
+.countdownSection,
+.confirmSection {
+  width: 92%;
+ max-width: 500px;
+  background: #f7f4ef;
+  border-radius: 0px;
+  overflow: hidden;
+  
+
+
+}
+.giftSection{
+   background: #747a56;
+   color: #f7f4ef;
+}
+.topEnvelope {
+  position: relative;
+  height: 330px;
+  background: #747a56;
+  overflow: hidden;
+}
+
+.envelopeFlap {
+  position: absolute;
+  width: 130%;
+  height: 220px;
+  background: rgba(255,255,255,0.08);
+  bottom: 90px;
+  left: -20px;
+  transform: rotate(-8deg);
+  border-radius: 40px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.namesBox {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.namesBox h1 {
+  color: white;
+  font-size: 3.2rem;
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+}
+
+.namesBox span {
+  color: white;
+  font-size: 1.4rem;
+  margin: 8px 0;
+}
+
+.dateText {
+  text-align: center;
+  padding: 24px 0;
+  color: #555;
+  letter-spacing: 3px;
+  font-size: 1rem;
+}
+
+.coupleImageWrap {
+  width: 86%;
+  margin: auto;
+  overflow: hidden;
+}
+
+.coupleImageWrap img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  transition: 0.8s;
+}
+
+.coupleImageWrap:hover img {
+  transform: scale(1.06);
+}
+
+.quoteText {
+  text-align: center;
+  padding: 30px 25px;
+  color: #444;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.musicPlayer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding-bottom: 35px;
+}
+
+.musicLine {
+  width: 90px;
+  height: 1px;
+  background: #777;
+}
+
+.playBtn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: none;
+  background: #747a56;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.playBtn:hover {
+  transform: scale(1.1);
+}
+
+.ceremonySection,
+.timelineSection,
+.dressSection,
+.giftSection,
+.countdownSection,
+.confirmSection ,
+.calendarSection{
+  padding: 50px 25px;
+}
+
+.ceremonySection h2,
+.timelineSection h2,
+.dressSection h2,
+
+.countdownSection h2,
+.confirmSection h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #333;
+  margin-bottom: 35px;
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+}
+
+.giftSection h2{
+  text-align: center;
+  font-size: 2.2rem;
+  color: #f7f4ef;
+  margin-bottom: 35px;
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+}
+
+.eventCard {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.eventCard h3 {
+  color: #747a56;
+  font-size: 1.4rem;
+}
+
+.eventCard p {
+  margin: 12px 0;
+  color: #333;
+  letter-spacing: 2px;
+}
+
+.eventCard button,
+.confirmBtn {
+  padding: 12px 28px;
+  border: 1px solid #747a56;
+  background: transparent;
+  color: #747a56;
+  cursor: pointer;
+  transition: 0.4s;
+  font-size: 1rem;
+}
+
+.eventCard button:hover,
+.confirmBtn:hover {
+  background: #747a56;
+  color: white;
+}
+
+.divider {
+  width: 80px;
+  height: 1px;
+  background: #c7c7c7;
+  margin: 30px auto;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #747a56;
+}
+
+.timelineItem {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+.circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #747a56;
+  z-index: 2;
+}
+
+.timelineItem p {
+  color: #444;
+  font-size: 1.05rem;
+}
+
+.dressIcons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.dressSection p,
+
+.confirmSection p {
+  text-align: center;
+  line-height: 1.8;
+  color: #555;
+  font-size: 1rem;
+      margin-bottom: 10px;
+}
+.giftSection p{
+    text-align: center;
+  line-height: 1.8;
+  color: #f7f4ef;
+  font-size: 1rem;
+}
+
+.qrBox {
+  width: 230px;
+  margin: 35px auto 0;
+}
+
+.qrBox img {
+  width: 100%;
+}
+
+.countdownBox {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  text-align: center;
+}
+
+.countdownBox div {
+  background: #747a56;
+  padding: 18px 5px;
+  color: white;
+}
+
+.countdownBox h3 {
+  font-size: 1.5rem;
+}
+
+.countdownBox span {
+  font-size: 0.8rem;
+}
+
+.confirmBtn {
+  display: block;
+  margin: 25px auto 40px;
+}
+
+.thirdImage img {
+  height: 430px;
+}
+
+.qrBox {
+  display: flex;
+  justify-content: center;
+  margin-top: 35px;
+}
+
+/* QR WRAPPER */
+.customQR {
+  background: #747a56;
+
+  padding: 18px;
+
+  border-radius: 12px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+
+ 
+}
+
+/* EACH ROW */
+.qrRow {
+  display: flex;
+  gap: 6px;
+}
+
+/* QR PIXELS */
+.qrRow span {
+  width: 16px;
+  height: 16px;
+
+  border-radius: 3px;
+
+  background: transparent;
+
+  transition: 0.3s ease;
+}
+
+/* WHITE BLOCKS */
+.qrRow .filled {
+  background: white;
+}
+
+/* HOVER EFFECT */
+.customQR:hover .filled {
+  transform: scale(1.08);
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+  .qrRow span {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+
+@media (max-width: 500px) {
+  .namesBox h1 {
+    font-size: 2.7rem;
+  }
+
+  .heroSection,
+  .ceremonySection,
+  .timelineSection,
+  .dressSection,
+  .giftSection,
+  .countdownSection,
+  .confirmSection
+{
+    width: 100%;
+  }
+
+  .countdownBox {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .coupleImageWrap img {
+    height: 320px;
+  }
+}
+
+
+body::before {
+  content: '';
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.03);
+  filter: blur(100px);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+  animation: floatBg 8s ease-in-out infinite;
+}
+
+@keyframes floatBg {
+  0%,100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(30px);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+.eventLabel {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 6px 16px;
+  background: #747a56;
+  color: white;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  border-radius: 30px;
+}
+
+.eventDate {
+  display: block;
+  margin-top: 8px;
+  margin-bottom: 18px;
+  color: #777;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.musicPlayer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding-bottom: 30px;
+  margin-top: 10px;
+}
+
+.musicLine {
+  width: 70px;
+  height: 1px;
+  background: rgba(0,0,0,0.3);
+}
+
+.playBtn {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: none;
+  background: #747a56;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.4s ease;
+
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.18),
+    inset 0 0 0 rgba(255,255,255,0.2);
+}
+
+.playBtn:hover {
+  transform: scale(1.08);
+}
+
+.activeBtn {
+  background: #556041;
+  animation: pulseMusic 1.8s infinite;
+}
+
+.musicSideIcon {
+  color: #747a56;
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+@keyframes pulseMusic {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(116,122,86,0.4);
+  }
+
+  70% {
+    transform: scale(1.08);
+    box-shadow: 0 0 0 16px rgba(116,122,86,0);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(116,122,86,0);
+  }
+}
+
+
+.websiteRemark{
+  margin-top:28px;
+
+  text-align:center;
+}
+
+.websiteRemark p{
+  font-size:0.72rem;
+
+  letter-spacing:1.5px;
+
+  color:#8a8a8a;
+
+  text-transform:uppercase;
+
+  opacity:0.85;
+}
+.websiteRemark a{
+  text-decoration:none;
+
+  color:#747a56;
+
+  font-weight:600;
+
+  letter-spacing:1px;
+
+  transition:0.3s ease;
+}
+
+
+.desktopBlock {
+  width: 100%;
+  height: 100vh;
+  background: black;
+  color: white;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+  padding: 20px;
+}
+
+.desktopBlock h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.desktopBlock p {
+  font-size: 1rem;
+  opacity: 0.8;
+}

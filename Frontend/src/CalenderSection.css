@@ -1,0 +1,128 @@
+.calendarSection {
+  width: 92%;
+  max-width: 500px;
+
+  background: #747a56;
+
+  color: white;
+
+ 
+  text-align: center;
+
+  overflow: hidden;
+
+  position: relative;
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.35);
+
+  border-radius: 2px;
+}
+
+/* TOP SMALL TEXT */
+.calendarSub {
+  letter-spacing: 4px;
+  font-size: 0.85rem;
+  margin-bottom: 14px;
+  opacity: 0.85;
+}
+
+/* MONTH */
+.calendarTitle {
+  font-size: 2.6rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+
+  margin-bottom: 35px;
+}
+
+/* WEEK DAYS */
+.calendarDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+
+  margin-bottom: 18px;
+
+  font-size: 0.9rem;
+
+  opacity: 0.9;
+}
+
+/* DATE GRID */
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+
+  gap: 8px;
+}
+
+/* DATE */
+.calendarDate {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: auto;
+
+  border-radius: 50%;
+
+  font-size: 0.95rem;
+
+  transition: 0.4s ease;
+}
+
+/* ACTIVE DATE */
+.activeDate {
+  background: white;
+  color: #747a56;
+
+  font-weight: 600;
+
+  transform: scale(1.15);
+
+  box-shadow:
+    0 10px 20px rgba(255,255,255,0.25);
+}
+
+/* BOTTOM */
+.calendarBottomText {
+  margin-top: 45px;
+}
+
+.calendarBottomText h3 {
+  font-size: 5rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.calendarBottomText p {
+  margin-top: 12px;
+
+  line-height: 1.8;
+
+  letter-spacing: 2px;
+
+  font-size: 0.95rem;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+  .calendarSection {
+    width: 100%;
+    border-radius: 0;
+    padding: 60px 18px;
+  }
+
+  .calendarDate {
+    width: 34px;
+    height: 34px;
+    font-size: 0.85rem;
+  }
+
+  .calendarBottomText h3 {
+    font-size: 4.5rem;
+  }
+}

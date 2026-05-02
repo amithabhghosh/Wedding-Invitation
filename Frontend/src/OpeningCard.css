@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600&display=swap');
+
+.openingCard{
+  width:100%;
+  height:100vh;
+
+  position:relative;
+
+  overflow:hidden;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:black;
+}
+
+/* IMAGE */
+.openingCard img{
+  position:absolute;
+
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  animation:slowZoom 14s ease-in-out infinite alternate;
+}
+
+/* DARK OVERLAY */
+.overlay{
+  position:absolute;
+  inset:0;
+
+  background:
+  linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.45),
+    rgba(0,0,0,0.62)
+  );
+
+  z-index:1;
+}
+
+/* CONTENT */
+.openingContent{
+  position:relative;
+  z-index:2;
+
+  text-align:center;
+
+  color:white;
+
+  padding:20px;
+}
+
+/* SMALL TEXT */
+.weddingText{
+  letter-spacing:5px;
+
+  text-transform:uppercase;
+
+  font-size:0.9rem;
+
+  margin-bottom:25px;
+
+  opacity:0.9;
+}
+
+/* NAMES */
+.openingContent h1{
+  font-family:'Great Vibes', cursive;
+
+  font-size:5rem;
+
+  font-weight:400;
+
+  line-height:1.1;
+
+  text-shadow:
+  0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* WEDS */
+.andText{
+  display:block;
+
+  margin:18px 0;
+
+  font-size:1.2rem;
+
+  letter-spacing:4px;
+
+  text-transform:uppercase;
+
+  opacity:0.85;
+}
+
+/* LINE */
+.openingLine{
+  width:120px;
+  height:1px;
+
+  background:rgba(255,255,255,0.5);
+
+  margin:35px auto 22px;
+}
+
+/* DATE */
+.dateTextHero{
+  letter-spacing:5px;
+
+  font-size:0.95rem;
+
+  opacity:0.92;
+}
+
+/* CINEMATIC IMAGE MOTION */
+@keyframes slowZoom{
+
+  0%{
+    transform:scale(1);
+  }
+
+  100%{
+    transform:scale(1.12);
+  }
+}
+
+/* MOBILE */
+@media(max-width:500px){
+
+  .openingContent h1{
+    font-size:4rem;
+  }
+
+  .weddingText{
+    font-size:0.75rem;
+    letter-spacing:4px;
+  }
+
+  .dateTextHero{
+    font-size:0.8rem;
+  }
+}

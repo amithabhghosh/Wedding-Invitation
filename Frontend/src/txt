@@ -1,0 +1,807 @@
+# Premium Wedding Invitation UI (React + CSS)
+
+This design is inspired by the exact invitation style from the reference image.
+It is optimized for mobile screens and includes:
+
+* Elegant olive green + cream theme
+* Smooth fade/slide animations
+* Premium glass shadow effects
+* Music player section
+* Countdown timer section
+* Timeline section
+* Dress code section
+* Gift QR section
+* Smooth scroll animations
+* Mobile-first responsive layout
+
+---
+
+# Folder Structure
+
+```bash
+src/
+ ├── components/
+ │    ├── HeroSection.jsx
+ │    ├── CeremonySection.jsx
+ │    ├── ConfirmationSection.jsx
+ │    ├── Countdown.jsx
+ │    ├── Timeline.jsx
+ │    ├── DressCode.jsx
+ │    ├── GiftSection.jsx
+ │    └── Invitation.css
+ │
+ ├── App.jsx
+ └── main.jsx
+```
+
+---
+
+# Install
+
+```bash
+npm install framer-motion react-icons
+```
+
+---
+
+# App.jsx
+
+```jsx
+import React from "react";
+import HeroSection from "./components/HeroSection";
+import CeremonySection from "./components/CeremonySection";
+import ConfirmationSection from "./components/ConfirmationSection";
+import Countdown from "./components/Countdown";
+import Timeline from "./components/Timeline";
+import DressCode from "./components/DressCode";
+import GiftSection from "./components/GiftSection";
+import "./components/Invitation.css";
+
+const App = () => {
+  return (
+    <div className="app">
+      <HeroSection />
+      <CeremonySection />
+      <Timeline />
+      <DressCode />
+      <GiftSection />
+      <Countdown />
+      <ConfirmationSection />
+    </div>
+  );
+};
+
+export default App;
+```
+
+---
+
+# HeroSection.jsx
+
+```jsx
+import React from "react";
+import { motion } from "framer-motion";
+
+const HeroSection = () => {
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 80 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1.4 }}
+      className="heroSection"
+    >
+      <div className="topEnvelope">
+        <div className="envelopeFlap"></div>
+
+        <div className="namesBox">
+          <h1>Fernanda</h1>
+          <span>&</span>
+          <h1>Gustavo</h1>
+        </div>
+      </div>
+
+      <div className="dateText">14.11.2025</div>
+
+      <div className="coupleImageWrap">
+        <img
+          src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1200&auto=format&fit=crop"
+          alt="couple"
+        />
+      </div>
+
+      <p className="quoteText">
+        De nadie será, sólo de ti. Hasta que mis huesos se vuelvan cenizas.
+      </p>
+
+      <div className="musicPlayer">
+        <div className="musicLine"></div>
+
+        <button className="playBtn">▶</button>
+
+        <div className="musicLine"></div>
+      </div>
+    </motion.section>
+  );
+};
+
+export default HeroSection;
+```
+
+---
+
+# CeremonySection.jsx
+
+```jsx
+import React from "react";
+import { motion } from "framer-motion";
+
+const CeremonySection = () => {
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 80 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1 }}
+      viewport={{ once: true }}
+      className="ceremonySection"
+    >
+      <h2>Ceremonia Religiosa</h2>
+
+      <div className="eventCard">
+        <h3>4:30 pm</h3>
+        <p>IGLESIA SAN FRANCISCO</p>
+        <button>Ver ubicación</button>
+      </div>
+
+      <div className="divider"></div>
+
+      <div className="eventCard">
+        <h3>5:30 pm</h3>
+        <p>SALÓN VENDIMIA</p>
+        <button>Ver ubicación</button>
+      </div>
+
+      <div className="coupleImageWrap secondImage">
+        <img
+          src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1200&auto=format&fit=crop"
+          alt="couple"
+        />
+      </div>
+    </motion.section>
+  );
+};
+
+export default CeremonySection;
+```
+
+---
+
+# Timeline.jsx
+
+```jsx
+import React from "react";
+import { motion } from "framer-motion";
+
+const Timeline = () => {
+  const events = [
+    "4:30 pm - Iglesia",
+    "5:30 pm - Coctel",
+    "7:00 pm - Primer baile",
+    "7:30 pm - Cena",
+    "9:30 pm - Fiesta",
+    "3:00 am - Fin"
+  ];
+
+  return (
+    <motion.section
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 1 }}
+      viewport={{ once: true }}
+      className="timelineSection"
+    >
+      <h2>Itinerario de actividades</h2>
+
+      <div className="timeline">
+        {events.map((item, index) => (
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ delay: index * 0.15 }}
+            viewport={{ once: true }}
+            className="timelineItem"
+            key={index}
+          >
+            <div className="circle"></div>
+            <p>{item}</p>
+          </motion.div>
+        ))}
+      </div>
+    </motion.section>
+  );
+};
+
+export default Timeline;
+```
+
+---
+
+# DressCode.jsx
+
+```jsx
+import React from "react";
+import { motion } from "framer-motion";
+
+const DressCode = () => {
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1 }}
+      viewport={{ once: true }}
+      className="dressSection"
+    >
+      <h2>Código de vestimenta</h2>
+
+      <div className="dressIcons">
+        <span>🤵</span>
+        <span>👰</span>
+      </div>
+
+      <p>Elegante</p>
+    </motion.section>
+  );
+};
+
+export default DressCode;
+```
+
+---
+
+# GiftSection.jsx
+
+```jsx
+import React from "react";
+import { motion } from "framer-motion";
+
+const GiftSection = () => {
+  return (
+    <motion.section
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 1 }}
+      viewport={{ once: true }}
+      className="giftSection"
+    >
+      <h2>Sugerencia de regalo</h2>
+
+      <p>
+        El mejor regalo es tu presencia, pero si deseas tener un detalle con
+        nosotros.
+      </p>
+
+      <div className="qrBox">
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=https://yourwebsite.com"
+          alt="QR"
+        />
+      </div>
+    </motion.section>
+  );
+};
+
+export default GiftSection;
+```
+
+---
+
+# Countdown.jsx
+
+```jsx
+import React, { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+
+const Countdown = () => {
+  const targetDate = new Date("2025-11-14T00:00:00").getTime();
+
+  const [timeLeft, setTimeLeft] = useState({});
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor(
+        (distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+      );
+      const minutes = Math.floor(
+        (distance % (1000 * 60 * 60)) / (1000 * 60)
+      );
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      setTimeLeft({ days, hours, minutes, seconds });
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <motion.section
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      transition={{ duration: 1 }}
+      viewport={{ once: true }}
+      className="countdownSection"
+    >
+      <h2>FALTAN</h2>
+
+      <div className="countdownBox">
+        <div>
+          <h3>{timeLeft.days}</h3>
+          <span>Días</span>
+        </div>
+
+        <div>
+          <h3>{timeLeft.hours}</h3>
+          <span>Horas</span>
+        </div>
+
+        <div>
+          <h3>{timeLeft.minutes}</h3>
+          <span>Min</span>
+        </div>
+
+        <div>
+          <h3>{timeLeft.seconds}</h3>
+          <span>Seg</span>
+        </div>
+      </div>
+    </motion.section>
+  );
+};
+
+export default Countdown;
+```
+
+---
+
+# ConfirmationSection.jsx
+
+```jsx
+import React from "react";
+import { motion } from "framer-motion";
+
+const ConfirmationSection = () => {
+  return (
+    <motion.section
+      initial={{ opacity: 0, y: 80 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 1 }}
+      viewport={{ once: true }}
+      className="confirmSection"
+    >
+      <h2>Confirmación</h2>
+
+      <p>
+        Agradecemos confirmar tu asistencia antes del 01 de noviembre.
+      </p>
+
+      <button className="confirmBtn">Confirmar aquí</button>
+
+      <div className="coupleImageWrap thirdImage">
+        <img
+          src="https://images.unsplash.com/photo-1525258946800-98cfd641d0de?q=80&w=1200&auto=format&fit=crop"
+          alt="couple"
+        />
+      </div>
+    </motion.section>
+  );
+};
+
+export default ConfirmationSection;
+```
+
+---
+
+# Invitation.css
+
+```css
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Great+Vibes&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101010;
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  padding: 30px 0;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,0.08), transparent 30%),
+    #111;
+}
+
+.heroSection,
+.ceremonySection,
+.timelineSection,
+.dressSection,
+.giftSection,
+.countdownSection,
+.confirmSection {
+  width: 92%;
+  max-width: 390px;
+  background: #f7f4ef;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.4),
+    inset 0 0 1px rgba(255,255,255,0.5);
+}
+
+.topEnvelope {
+  position: relative;
+  height: 330px;
+  background: #747a56;
+  overflow: hidden;
+}
+
+.envelopeFlap {
+  position: absolute;
+  width: 130%;
+  height: 220px;
+  background: rgba(255,255,255,0.08);
+  bottom: 90px;
+  left: -20px;
+  transform: rotate(-8deg);
+  border-radius: 40px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+}
+
+.namesBox {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.namesBox h1 {
+  color: white;
+  font-size: 3.2rem;
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+}
+
+.namesBox span {
+  color: white;
+  font-size: 1.4rem;
+  margin: 8px 0;
+}
+
+.dateText {
+  text-align: center;
+  padding: 24px 0;
+  color: #555;
+  letter-spacing: 3px;
+  font-size: 1rem;
+}
+
+.coupleImageWrap {
+  width: 86%;
+  margin: auto;
+  overflow: hidden;
+}
+
+.coupleImageWrap img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  transition: 0.8s;
+}
+
+.coupleImageWrap:hover img {
+  transform: scale(1.06);
+}
+
+.quoteText {
+  text-align: center;
+  padding: 30px 25px;
+  color: #444;
+  line-height: 1.8;
+  font-size: 1rem;
+}
+
+.musicPlayer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding-bottom: 35px;
+}
+
+.musicLine {
+  width: 90px;
+  height: 1px;
+  background: #777;
+}
+
+.playBtn {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: none;
+  background: #747a56;
+  color: white;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.4s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.playBtn:hover {
+  transform: scale(1.1);
+}
+
+.ceremonySection,
+.timelineSection,
+.dressSection,
+.giftSection,
+.countdownSection,
+.confirmSection {
+  padding: 50px 25px;
+}
+
+.ceremonySection h2,
+.timelineSection h2,
+.dressSection h2,
+.giftSection h2,
+.countdownSection h2,
+.confirmSection h2 {
+  text-align: center;
+  font-size: 2.2rem;
+  color: #333;
+  margin-bottom: 35px;
+  font-family: 'Great Vibes', cursive;
+  font-weight: 400;
+}
+
+.eventCard {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.eventCard h3 {
+  color: #747a56;
+  font-size: 1.4rem;
+}
+
+.eventCard p {
+  margin: 12px 0;
+  color: #333;
+  letter-spacing: 2px;
+}
+
+.eventCard button,
+.confirmBtn {
+  padding: 12px 28px;
+  border: 1px solid #747a56;
+  background: transparent;
+  color: #747a56;
+  cursor: pointer;
+  transition: 0.4s;
+  font-size: 1rem;
+}
+
+.eventCard button:hover,
+.confirmBtn:hover {
+  background: #747a56;
+  color: white;
+}
+
+.divider {
+  width: 80px;
+  height: 1px;
+  background: #c7c7c7;
+  margin: 30px auto;
+}
+
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #747a56;
+}
+
+.timelineItem {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+}
+
+.circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #747a56;
+  z-index: 2;
+}
+
+.timelineItem p {
+  color: #444;
+  font-size: 1.05rem;
+}
+
+.dressIcons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  font-size: 3rem;
+  margin-bottom: 20px;
+}
+
+.dressSection p,
+.giftSection p,
+.confirmSection p {
+  text-align: center;
+  line-height: 1.8;
+  color: #555;
+  font-size: 1rem;
+}
+
+.qrBox {
+  width: 230px;
+  margin: 35px auto 0;
+}
+
+.qrBox img {
+  width: 100%;
+}
+
+.countdownBox {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  text-align: center;
+}
+
+.countdownBox div {
+  background: #747a56;
+  padding: 18px 5px;
+  color: white;
+}
+
+.countdownBox h3 {
+  font-size: 1.5rem;
+}
+
+.countdownBox span {
+  font-size: 0.8rem;
+}
+
+.confirmBtn {
+  display: block;
+  margin: 25px auto 40px;
+}
+
+.thirdImage img {
+  height: 430px;
+}
+
+@media (max-width: 500px) {
+  .namesBox h1 {
+    font-size: 2.7rem;
+  }
+
+  .heroSection,
+  .ceremonySection,
+  .timelineSection,
+  .dressSection,
+  .giftSection,
+  .countdownSection,
+  .confirmSection {
+    width: 94%;
+  }
+
+  .countdownBox {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .coupleImageWrap img {
+    height: 320px;
+  }
+}
+```
+
+---
+
+# Premium Animation Effects Included
+
+* Smooth fade-up entrance
+* Timeline stagger animations
+* Image zoom hover effect
+* Soft button transitions
+* Elegant floating shadows
+* Mobile smooth spacing
+* Luxury invitation style
+
+---
+
+# Extra Premium Improvements You Can Add
+
+## Background Floating Particles
+
+```css
+body::before {
+  content: '';
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background: rgba(255,255,255,0.03);
+  filter: blur(100px);
+  border-radius: 50%;
+  top: -100px;
+  right: -100px;
+  animation: floatBg 8s ease-in-out infinite;
+}
+
+@keyframes floatBg {
+  0%,100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(30px);
+  }
+}
+```
+
+---
+
+# Best Mobile Settings
+
+```css
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+}
+```
+
+---
+
+# Final Result
+
+You will get:
+
+* Exact luxury wedding invitation feel
+* Same olive green premium color palette
+* Smooth cinematic animations
+* Mobile-first premium UI
+* Elegant typography matching the design
+* Modern luxury invitation experience

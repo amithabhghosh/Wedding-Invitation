@@ -1,0 +1,342 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;500;600&display=swap');
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:#98a186;
+  font-family:'Cormorant Garamond', serif;
+  overflow-x:hidden;
+}
+
+.mainWrapper{
+  width:100%;
+  min-height:100vh;
+
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  gap:18px;
+
+  padding:40px 14px;
+}
+
+.card{
+  width:320px;
+  background:#f7f5f0;
+  position:relative;
+  overflow:hidden;
+
+  box-shadow:
+  0 25px 40px rgba(0,0,0,0.18);
+}
+
+.mainImg{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+}
+
+.quoteBox{
+  padding:40px 30px 20px;
+  text-align:center;
+  color:#666;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.quoteBox span{
+  display:block;
+  margin-top:8px;
+}
+
+.coupleNames{
+  text-align:center;
+  font-family:'Great Vibes', cursive;
+  color:#666;
+  font-size:58px;
+  font-weight:400;
+  line-height:1.1;
+}
+
+.musicText{
+  text-align:center;
+  margin-top:26px;
+  color:#777;
+}
+
+.musicControls{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+
+  margin-top:18px;
+
+  color:#7f886d;
+}
+
+.playBtn{
+  width:52px;
+  height:52px;
+  border:none;
+  border-radius:50%;
+  background:#7f886d;
+  color:white;
+  font-size:18px;
+}
+
+.inviteText{
+  text-align:center;
+  padding:40px 35px;
+  line-height:1.8;
+  color:#666;
+}
+
+.monthText{
+  text-align:center;
+  letter-spacing:4px;
+  color:#777;
+}
+
+.dateBox{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:20px;
+
+  margin-top:10px;
+}
+
+.dateBox h2{
+  font-size:60px;
+  color:#7f886d;
+  font-weight:400;
+}
+
+.countdownTitle{
+  text-align:center;
+  margin-top:30px;
+  letter-spacing:4px;
+  color:#777;
+}
+
+.countdown{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+
+  margin:25px 0 35px;
+}
+
+.countdown h3{
+  color:#7f886d;
+  font-size:34px;
+  font-weight:400;
+}
+
+.bottomImg{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+}
+
+.topPortrait{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+}
+
+.doubleImages{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  padding:6px;
+}
+
+.doubleImages img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+
+.sectionTitle{
+  text-align:center;
+  margin-top:28px;
+  letter-spacing:3px;
+  color:#777;
+}
+
+.locationBox{
+  text-align:center;
+  margin-top:18px;
+}
+
+.locationBox h3{
+  color:#555;
+}
+
+.locationBox p{
+  margin-top:6px;
+  color:#666;
+}
+
+.locationBox button{
+  margin-top:16px;
+  background:#7f886d;
+  border:none;
+  color:white;
+  padding:10px 24px;
+  border-radius:6px;
+}
+
+.timelineTitle{
+  text-align:center;
+  margin-top:40px;
+  letter-spacing:4px;
+  color:#777;
+}
+
+.timeline{
+  margin:30px auto;
+  width:70%;
+
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+
+  color:#666;
+}
+
+.bottomLarge{
+  width:100%;
+  height:320px;
+  object-fit:cover;
+}
+
+.confirmCard{
+  padding:50px 35px;
+}
+
+.dressTitle,
+.giftTitle,
+.confirmTitle{
+  text-align:center;
+  letter-spacing:4px;
+  color:#777;
+}
+
+.formalText{
+  text-align:center;
+  margin-top:16px;
+  color:#666;
+}
+
+.dressIcons{
+  text-align:center;
+  margin-top:16px;
+  font-size:42px;
+}
+
+.giftText{
+  text-align:center;
+  margin-top:20px;
+  line-height:1.7;
+  color:#666;
+}
+
+.qrFake{
+  width:170px;
+  height:170px;
+
+  margin:28px auto;
+
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
+}
+
+.qrFake div{
+  background:#7f886d;
+}
+
+.greenBtn{
+  display:block;
+  margin:20px auto;
+
+  border:none;
+  background:#7f886d;
+  color:white;
+
+  padding:12px 28px;
+  border-radius:6px;
+}
+
+.adultText{
+  text-align:center;
+  margin-top:30px;
+  color:#666;
+}
+
+.thanksText{
+  text-align:center;
+  margin-top:50px;
+
+  font-family:'Great Vibes', cursive;
+  font-size:46px;
+  color:#777;
+}
+
+.leaf{
+  position:absolute;
+  width:120px;
+  height:120px;
+  opacity:0.18;
+  background:radial-gradient(circle,#7f886d 10%,transparent 70%);
+}
+
+.leafTop{
+  top:420px;
+  left:-20px;
+}
+
+.leafBottom{
+  bottom:180px;
+  right:-20px;
+}
+
+.smallLeaf{
+  top:540px;
+  left:-20px;
+}
+
+.leafCorner{
+  bottom:260px;
+  right:-20px;
+}
+
+.leafTopRight{
+  top:-20px;
+  right:-20px;
+}
+
+.leafBottomRight{
+  bottom:-20px;
+  right:-20px;
+}
+
+@media(max-width:1100px){
+
+  .mainWrapper{
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .card{
+    width:92%;
+    max-width:380px;
+  }
+}
